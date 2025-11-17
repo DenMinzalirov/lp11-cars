@@ -12,10 +12,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Preload критических ресурсов -->
+    <link rel="preload" as="image" href="./pics/bg.webp" fetchpriority="high" media="(min-width: 769px)">
+    <link rel="preload" as="image" href="./pics/bg-mob.webp" fetchpriority="high" media="(max-width: 768px)">
+    <link rel="preload" as="image" href="./pics/chicken.png" fetchpriority="high">
     <link href="./index_files/main.css" rel="stylesheet">
   </head>
 
-  <body onload="init();">
+  <body>
     <div class="preloader hide">
       <img alt="preloader" src="./index_files/preloader.svg">
     </div>
@@ -151,12 +155,12 @@
 
     <div class="lanes">
       <!-- left — центр кружка (из-за translateX(-50%)) -->
-      <div class="lane" style="left:270px;"><img src="pics/coef1.png"  alt="1.50x"></div>
-      <div class="lane" style="left:450px;"><img src="pics/coef2.png"  alt="1.85x"></div>
-      <div class="lane" style="left:635px;"><img src="pics/coef3.png"  alt="1.95x"></div>
-      <div class="lane" style="left:820px;"><img src="pics/coef4.png"  alt="2.00x"></div>
-      <div class="lane" style="left:1000px;"><img src="pics/coef5.png"  alt="2.10x"></div>
-      <div class="lane gold-egg" style="left:1195px;"><img src="pics/gold-egg.png" alt="2.20x"></div>
+      <div class="lane" style="left:270px;"><img src="pics/coef1.png" alt="1.50x" loading="lazy"></div>
+      <div class="lane" style="left:450px;"><img src="pics/coef2.png" alt="1.85x" loading="lazy"></div>
+      <div class="lane" style="left:635px;"><img src="pics/coef3.png" alt="1.95x" loading="lazy"></div>
+      <div class="lane" style="left:820px;"><img src="pics/coef4.png" alt="2.00x" loading="lazy"></div>
+      <div class="lane" style="left:1000px;"><img src="pics/coef5.png" alt="2.10x" loading="lazy"></div>
+      <div class="lane gold-egg" style="left:1195px;"><img src="pics/gold-egg.png" alt="2.20x" loading="lazy"></div>
     </div>
   </div>
 
@@ -385,162 +389,11 @@
             </div>
           </div>
         </div>
-        <div class="popup popup_2" id="popup">
-          <div class="popup__inner">
-            <div class="popup__window" id="popup__window_2">
-              <div class="popup__content">
-                <div class="popup__img">
-                  <picture>
-                    <source srcset="pics/chicken.webp" type="image/webp">
-                    <img src="./index_files/chicken.png" alt="chicken" loading="lazy">
-                  </picture>
-                </div>
-                <div class="popup__title">
-                  <span class="en">You have won a</span>
-                  <span class="de">Sie haben einen</span>
-                  <span class="pl">Wygrałeś </span>
-                  <span class="ru">Вы выиграли</span>
-                  <span class="fi">Olet voittanut</span>
-                  <span class="pt">Você <br>
-                    ganhou um
-                  </span>
-                  <span class="cz">Vyhráli jste </span>
-                  <span class="es">Has <br>
-                    ganado un
-                  </span>
-                  <span class="hu">Nyereménye </span>
-                  <span class="fr">Vous avez <br>
-                    gagné un</span>
-                  <span class="ph">Nanalo <br>
-                    ka ng</span>
-                  <span class="vn">Bạn đã thắng</span>
-                  <span class="th">คุณได้รับโบนัส </span>
-                  <span class="jp">125% のボーナスと</span>
-                  <span class="dk">Du har <br>
-                    vundet en</span>
-                  <span class="no">Du har <br>
-                    vunnet en</span>
-                  <span class="gr">Κερδίσατε </span>
-                  <span class="lt">Jūs laimėjote </span>
-                  <span class="lv">Jūs esat laimējis</span>
-                  <span class="ee">Olete võitnud</span>
-                  <span class="sk">Vyhrali ste</span>
-                  <span class="bg">Спечелихте</span>
-                  <span class="ro">Ai câștigat un</span>
-                </div>
-                <div class="popup__win">
-                  <span>1 000 EUR</span>
-                </div>
-                <div class="popup__bonus">
-                  <span class="en">
-                    + 250 Free SPINS</span>
-                  <span class="de">
-                    + 250 Freispiele gewonnen</span>
-                  <span class="pl">
-                    + 250 Darmowych Spinów</span>
-                  <span class="ru">
-                    + 250 бесплатных вращений</span>
-                  <span class="fi">
-                    + 250 ilmaiskierrosta</span>
-                  <span class="pt">
-                    + 250 Giros Grátis</span>
-                  <span class="cz">
-                    + 250 zatočení zdarma</span>
-                  <span class="es">
-                    + 250 Giros Gratis</span>
-                  <span class="hu">
-                    + 250 ingyenes pörgetés</span>
-                  <span class="fr">
-                    + 250 Tours Gratuits</span>
-                  <span class="ph">
-                    + 250 Libreng Spins</span>
-                  <span class="vn">
-                    + 250 Quay Miễn Phí</span>
-                  <span class="th">+ 250 ฟรีสปิน</span>
-                  <span class="jp">+ 250 回のフリースピンを獲得しました。</span>
-                  <span class="dk">
-                    + 250 Gratis Spins</span>
-                  <span class="no">
-                    + 250 Gratisspinn
-                  </span>
-                  <span class="gr">
-                    + 250 Δωρεάν Περιστροφές</span>
-                  <span class="lt">
-                    + 250 Nemokamų Sukimų</span>
-                  <span class="lv">
-                    + 250 Bezmaksas Griezieniem</span>
-                  <span class="ee">
-                    
-                    + 250 Tasuta Keerutust</span>
-                  <span class="sk">
-                    + 250 Voľných Spinov</span>
-                  <span class="bg">
-                    + 250 безплатни завъртания</span>
-                  <span class="ro">
-                      + 250 Rotiri Gratuite
-                  </span>
-                </div>
-                <a href="{offer}" class="popup__terms">
-                  <span class="en">Bonus T&amp;C's</span>
-                  <span class="de">Bonus-Bedingungen</span>
-                  <span class="pl">Warunki bonusu</span>
-                  <span class="ru">Условия бонуса</span>
-                  <span class="fi">Bonuksen ehdot</span>
-                  <span class="pt">Termos e Condições do Bônus</span>
-                  <span class="cz">Podmínky bonusu</span>
-                  <span class="es">Términos y condiciones del bono</span>
-                  <span class="hu">Bónusz feltételek</span>
-                  <span class="fr">Termes et conditions du bonus</span>
-                  <span class="ph">Mga Tuntunin at Kondisyon ng Bonus</span>
-                  <span class="vn">Điều khoản và Điều kiện của Bonus</span>
-                  <span class="th">ข้อกำหนดและเงื่อนไขโบนัส</span>
-                  <span class="jp">ボーナス利用規約</span>
-                  <span class="dk">Bonusbetingelser</span>
-                  <span class="no">Bonusvilkår</span>
-                  <span class="gr">Όροι και Προϋποθέσεις του Μπόνους</span>
-                  <span class="lt">Premijos sąlygos</span>
-                  <span class="lv">Bonusa noteikumi</span>
-                  <span class="ee">Boonuse tingimused</span>
-                  <span class="sk">Podmienky bonusu</span>
-                  <span class="bg">Условия за бонуса</span>
-                  <span class="ro">Termeni și condiții bonus</span>
-                </a>
-                <a href="{offer}" class="popup__btn popup__btn-first button go-btn">
-                  <span class="en">Get bonus</span>
-                  <span class="de">Bonus holen</span>
-                  <span class="pl">Odbierz bonus</span>
-                  <span class="ru">Получить бонус</span>
-                  <span class="fi">Lunasta bonus</span>
-                  <span class="pt">Obter bônus</span>
-                  <span class="cz">Získat bonus</span>
-                  <span class="es">Obtener bono</span>
-                  <span class="hu">Bónusz megszerzése</span>
-                  <span class="fr">Obtenir le bonus</span>
-                  <span class="ph">Kunin ang bonus</span>
-                  <span class="vn">Nhận thưởng</span>
-                  <span class="th">รับโบนัส</span>
-                  <span class="jp">ボーナスを獲得</span>
-                  <span class="dk">Få bonus</span>
-                  <span class="no">Få bonus</span>
-                  <span class="gr">Λάβετε μπόνους</span>
-                  <span class="lt">Gauti premiją</span>
-                  <span class="lv">Saņemt bonusu</span>
-                  <span class="ee">Saa boonus</span>
-                  <span class="sk">Získať bonus</span>
-                  <span class="bg">Вземете бонус</span>
-                  <span class="ro">Revendică bonusul</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   
-  <script src="./index_files/createjs.min.js"></script>
-  <script src="./index_files/anim.js"></script>
-  <script src="./index_files/modernizr-webp.js"></script>
-  <script src="./index_files/index.js"></script>
+  <script src="./index_files/modernizr-webp.js" defer></script>
+  <script src="./index_files/index.js" defer></script>
 
 
 
@@ -687,23 +540,9 @@ function openPopup(){
   popupShown = true;
 
   popup.style.display = 'block';
-  popup.style.visibility = 'visible';
-  popup.style.opacity = '1';
-  popup.removeAttribute('aria-hidden');
-
-  if (popupWin) {
-    popupWin.style.display = 'block';
-    popupWin.style.transform = 'scale(0.92)';
-    popupWin.style.opacity = '0';
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        popupWin.style.transition = 'transform .25s ease, opacity .25s ease';
-        popupWin.style.transform = 'scale(1)';
-        popupWin.style.opacity = '1';
-      });
-    });
-  }
+  popup.classList.add('popup__show')
+  popupWin.classList.add('popup__window_show')
+  body.classList.add('popup-bg')
 }
 function closePopup(){
   if (!popup) return;
@@ -727,7 +566,7 @@ function closePopup(){
 
 if (popup) {
   popup.addEventListener('click', (e)=>{
-    if (!popupWin) return;
+    // if (!popupWin) return;
     // Не обрабатываем клики по ссылкам - они должны работать мгновенно
     if (e.target.closest('a[href]')) return;
     if (!popupWin.contains(e.target)) closePopup();
@@ -798,17 +637,6 @@ function getTrackRect(){
   return trackRect;
 }
 
-/* ===== PAGE VISIBILITY / FPS ===== */
-document.addEventListener('visibilitychange', () => {
-  if (typeof createjs !== 'undefined' && createjs.Ticker) {
-    createjs.Ticker.paused = document.hidden;
-  }
-});
-if (typeof matchMedia !== 'undefined' && matchMedia('(max-width: 768px)').matches) {
-  if (typeof createjs !== 'undefined' && createjs.Ticker) {
-    try { createjs.Ticker.framerate = 28; } catch(e){}
-  }
-}
 </script>
 
 
