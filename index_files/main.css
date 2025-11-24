@@ -972,7 +972,8 @@ html .ro {
 	animation: decor1-custom-anim 5s ease-in-out 1s infinite
 }
 
-.bg-chicken {
+/* Removed: .bg-chicken - class not used in HTML, bg-chicken.png file deleted */
+/* .bg-chicken {
 	position: absolute;
 	pointer-events: none;
 	top: 71rem;
@@ -981,7 +982,7 @@ html .ro {
 	-ms-transform: translateX(-50%);
 	transform: translateX(-50%);
 	width: 29rem
-}
+} */
 
 @-webkit-keyframes decor1-custom-anim {
 	0% {
@@ -1529,7 +1530,8 @@ html.vn .button span {
 }
 
 .no-webp .wrapper {
-	background: url(../pics/bg.jpg) 50% 0 no-repeat;
+	/* bg.jpg file not found - removed */
+	background: url(../pics/bg.webp) 50% 0 no-repeat;
 	background-size: 100% 100%;
 }
 
@@ -2338,7 +2340,8 @@ html.vn .button span {
 	}
 
 	.no-webp .popup__inner {
-		background-image: url(../pics/popup-bg.png)
+		/* popup-bg.png file not found - removed */
+		background-image: url(../pics/popup-bg.webp)
 	}
 
 	.popup__window {
