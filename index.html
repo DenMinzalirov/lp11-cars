@@ -23,6 +23,13 @@
     <div class="preloader hide">
       <img alt="preloader" src="./index_files/preloader.svg">
     </div>
+    <!-- Декоративный слой с монетками -->
+    <div class="coins-layer">
+      <img src="pics/coins/coins1.png" alt="" class="coin-decor coin-decor-1" loading="lazy">
+      <img src="pics/coins/coins2.png" alt="" class="coin-decor coin-decor-2" loading="lazy">
+      <img src="pics/coins/coins3.png" alt="" class="coin-decor coin-decor-3" loading="lazy">
+      <img src="pics/coins/coins4.png" alt="" class="coin-decor coin-decor-4" loading="lazy">
+    </div>
     <div class="blur__wrap">
       <div class="wrapper">
         <div class="lang_switcher_outer">
@@ -151,16 +158,15 @@
   <!-- ТРЕК: фон + фишки едут вместе -->
   <div class="track" id="track">
     <!-- Дверь/спавн: X-координата якоря -->
-    <div class="spawn" style="left:100px;"></div>
+    <div class="spawn" style="left:125px;"></div>
 
     <div class="lanes">
       <!-- left — центр кружка (из-за translateX(-50%)) -->
-      <div class="lane" style="left:270px;"><img src="pics/coef1.png" alt="1.50x" loading="lazy"></div>
-      <div class="lane" style="left:450px;"><img src="pics/coef2.png" alt="1.85x" loading="lazy"></div>
-      <div class="lane" style="left:635px;"><img src="pics/coef3.png" alt="1.95x" loading="lazy"></div>
-      <div class="lane" style="left:820px;"><img src="pics/coef4.png" alt="2.00x" loading="lazy"></div>
-      <div class="lane" style="left:1000px;"><img src="pics/coef5.png" alt="2.10x" loading="lazy"></div>
-      <div class="lane gold-egg" style="left:1195px;"><img src="pics/gold-egg.png" alt="2.20x" loading="lazy"></div>
+      <div class="lane" style="left:369px;"><img src="pics/coef1.png" alt="1.50x" loading="lazy"></div>
+      <div class="lane" style="left:602px;"><img src="pics/coef2.png" alt="1.85x" loading="lazy"></div>
+      <div class="lane" style="left:851px;"><img src="pics/coef3.png" alt="1.95x" loading="lazy"></div>
+      <div class="lane" style="left:1090px;"><img src="pics/coef4.png" alt="2.00x" loading="lazy"></div>
+      <div class="lane gold-egg" style="left:1340px;"><img src="pics/gold-egg.png" alt="2.20x" loading="lazy"></div>
     </div>
   </div>
 
@@ -172,7 +178,10 @@
 
   <!-- Курица — отдельный слой (НЕ ездит с треком) -->
   <div class="overlay">
-    <img class="chicken" src="pics/chicken.png" alt="Chicken">
+    <!-- <img class="chicken" src="pics/chicken.png" alt="Chicken"> -->
+    <div class="chicken" id="chicken-elvis" aria-hidden="true">
+      <img src="pics/chickenElvis/1.png" alt="" loading="lazy">
+    </div>
   </div>
 </div>
 
@@ -231,22 +240,27 @@
             </div>
           </div>
         </div>
-        <div class="bg-blue">
+        <!-- <div class="bg-blue">
           <div class="bg-bottom">
             <picture>
               <source srcset="pics/fire.png" type="image/webp">
               <img src="./pics/fire.png" alt="bottom" loading="lazy">
             </picture>
           </div>
-        </div>
+        </div> -->
         <img src="pics/MasterCard_Logo 1.png" alt="MasterCard_Logo" class="MasterCard_Logo" loading="lazy">
+        <div class="footer">
+          <div class="footer__wrap">
+            <div class="footer__text">© 2025 Spiele. All rights reserved</div>
+          </div>
+        </div>
         <div class="popup popup_1" id="popup">
           <div class="popup__inner">
             <div class="popup__window" id="popup__window_1">
               <div class="popup__content">
                 <div class="popup__img">
                   <picture>
-                    <source srcset="pics/chicken.webp" type="image/webp">
+                    <!-- <source srcset="pics/chicken.webp" type="image/webp"> -->
                     <img src="./index_files/chicken.png" alt="chicken" loading="lazy">
                   </picture>
                 </div>
@@ -408,6 +422,8 @@ const track       = document.getElementById('track');
 const chicken     = document.querySelector('.chicken');
 const lanes       = [...document.querySelectorAll('.lane')];
 const spawnEl     = document.querySelector('.spawn');
+const chickenElvis = document.getElementById('chicken-elvis');
+const chickenElvisImg = chickenElvis ? chickenElvis.querySelector('img') : null;
 
 /* Sparkles overlay */
 const sparklesEl  = document.getElementById('sparkles');
@@ -420,8 +436,11 @@ const popupWin    = document.getElementById('popup__window_1');
 /* ===== STATE ===== */
 let step = 0;                 
 let trackX = 0;
-const chickenHalf = 60;
-const MULTS = [1.50, 1.85, 1.95, 2.00, 2.10, 2.20];
+let chickenHalf = (window.innerWidth <= 600 ? 70 : 140);
+const MULTS = [1.50, 1.85, 1.95, 2.00, 2.20];
+const ELVIS_FRAMES = chickenElvis ? Array.from({ length: 16 }, (_, idx) => `pics/chickenElvis/${idx + 1}.png`) : [];
+let elvisFrameIndex = 0;
+let elvisTimer = null;
 
 let balanceValue = (function () {
   const txt = (balanceEl?.textContent || '20').replace(/[^\d.,]/g, '').replace(',', '.');
@@ -431,6 +450,10 @@ let balanceValue = (function () {
 
 let sparklesPlayed = false;
 let popupShown = false;
+
+function updateChickenHalf() {
+  chickenHalf = (window.innerWidth <= 600 ? 70 : 140);
+}
 
 /* ===== HELPERS ===== */
 function centerXInTrack(el){
@@ -446,7 +469,24 @@ function clampTrackX(x){
   return Math.max(-maxTravel, Math.min(0, x));
 }
 function placeChickenAtScreenX(x){
+  if (!chicken) return;
   chicken.style.left = (x - chickenHalf) + 'px';
+}
+
+function startElvisAnimation(){
+  if (!chickenElvisImg || ELVIS_FRAMES.length === 0) return;
+  if (!startElvisAnimation.preloaded) {
+    ELVIS_FRAMES.forEach(src => {
+      const img = new Image();
+      img.src = src;
+    });
+    startElvisAnimation.preloaded = true;
+  }
+  if (elvisTimer) return;
+  elvisTimer = setInterval(() => {
+    elvisFrameIndex = (elvisFrameIndex + 1) % ELVIS_FRAMES.length;
+    chickenElvisImg.src = ELVIS_FRAMES[elvisFrameIndex];
+  }, 120);
 }
 
 /* Прыжок курицы */
@@ -578,10 +618,20 @@ if (popup) {
 
 /* ===== INIT ===== */
 window.addEventListener('load', () => {
-  window.addEventListener('resize', () => { trackRect = null; }, { passive: true });
+  const handleResize = () => {
+    trackRect = null;
+    updateChickenHalf();
+    const spawnCenterScreen = centerXInTrack(spawnEl) + trackX;
+    placeChickenAtScreenX(spawnCenterScreen);
+  };
+
+  window.addEventListener('resize', handleResize, { passive: true });
+
+  updateChickenHalf();
   const spawnCenterScreen = centerXInTrack(spawnEl) + trackX;
   placeChickenAtScreenX(spawnCenterScreen);
   balanceEl.textContent = balanceValue.toFixed(2) + ' EUR';
+  startElvisAnimation();
 });
 
 /* ===== MAIN CLICK ===== */
