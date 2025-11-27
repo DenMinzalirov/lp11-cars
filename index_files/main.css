@@ -1955,6 +1955,7 @@ html.vn .button span {
   width: 100%;
   max-width: 1465px;
   height: 100%;
+  max-height: 545px;
   overflow: hidden;
   isolation: isolate;
   /* border-radius: 65px; */
@@ -1979,8 +1980,8 @@ html.vn .button span {
   width: 1452px; /* шире контейнера */
   background-image: url("../pics/background.png");
   background-repeat: no-repeat; /* фон один раз */
-  background-position: left center;
-  background-size: 100% 100%; /* фиксируем */
+  background-position: left bottom;
+  background-size: 100% auto; /* фиксируем */
   background-color: transparent; /* подложка под фон */
   background-clip: content-box;
 
@@ -2026,10 +2027,28 @@ html.vn .button span {
 }
 .lane {
   position: absolute;
-  bottom: 42px;
-  width: 140px;
-  height: 140px;
+  bottom: 47px;
+  width: 180px;
+  height: 180px;
   transform: translateX(-50%); /* значит left — это центр */
+}
+.lane::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 20px);
+  width: 220px;
+  height: 130px;
+  transform: translate(-50%, 0) translateX(-30px);
+  background: url("../pics/fencing.png") center/contain no-repeat;
+  opacity: 0;
+  transition: opacity 200ms ease, transform 200ms ease;
+  pointer-events: none;
+  z-index: 3;
+}
+.lane.flipped::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 .gold-egg {
   bottom: 200px;
@@ -2165,12 +2184,15 @@ html.vn .button span {
   }
   .chicken {
     width: 146px;
-    bottom: 11px;
+    bottom: 40px;
   }
   .lane {
-    width: 80px;
-    height: 80px;
-    bottom: 13px;
+    width: 100px;
+    height: 100px;
+    bottom: 41px;
+  }
+  .spawn {
+    bottom: 82px;
   }
 }
 
