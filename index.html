@@ -178,9 +178,8 @@
 
   <!-- Курица — отдельный слой (НЕ ездит с треком) -->
   <div class="overlay">
-    <!-- <img class="chicken" src="pics/chicken.png" alt="Chicken"> -->
     <div class="chicken" id="chicken-elvis" aria-hidden="true">
-      <img src="pics/chickenElvis/1.png" alt="" loading="lazy">
+      <img alt="Elvis chicken frame" decoding="async" data-elvis-frame>
     </div>
   </div>
 </div>
@@ -248,7 +247,7 @@
             </picture>
           </div>
         </div> -->
-        <img src="pics/MasterCard_Logo 1.png" alt="MasterCard_Logo" class="MasterCard_Logo" loading="lazy">
+        <!-- <img src="pics/MasterCard_Logo 1.png" alt="MasterCard_Logo" class="MasterCard_Logo" loading="lazy"> -->
         <div class="footer">
           <div class="footer__wrap">
             <div class="footer__text">© 2025 Spiele. All rights reserved</div>
@@ -416,6 +415,7 @@
 const goBtn       = document.getElementById('go-btn');
 const cashBtn     = document.getElementById('cash-btn');
 const balanceEl   = document.getElementById('balance');
+const body        = document.body;
 
 const container   = document.getElementById('game');  
 const track       = document.getElementById('track');  
@@ -423,7 +423,7 @@ const chicken     = document.querySelector('.chicken');
 const lanes       = [...document.querySelectorAll('.lane')];
 const spawnEl     = document.querySelector('.spawn');
 const chickenElvis = document.getElementById('chicken-elvis');
-const chickenElvisImg = chickenElvis ? chickenElvis.querySelector('img') : null;
+const chickenElvisImg = chickenElvis ? chickenElvis.querySelector('[data-elvis-frame]') : null;
 
 /* Sparkles overlay */
 const sparklesEl  = document.getElementById('sparkles');
@@ -439,6 +439,8 @@ let trackX = 0;
 let chickenHalf = (window.innerWidth <= 600 ? 70 : 140);
 const MULTS = [1.50, 1.85, 1.95, 2.00, 2.20];
 const ELVIS_FRAMES = chickenElvis ? Array.from({ length: 16 }, (_, idx) => `pics/chickenElvis/${idx + 1}.png`) : [];
+let elvisFramesCache = [];
+let elvisPreloadPromise = null;
 let elvisFrameIndex = 0;
 let elvisTimer = null;
 
@@ -473,20 +475,61 @@ function placeChickenAtScreenX(x){
   chicken.style.left = (x - chickenHalf) + 'px';
 }
 
+function fetchImageAsDataURL(src){
+  return fetch(src, { cache: 'force-cache' })
+    .then((resp) => {
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      return resp.blob();
+    })
+    .then((blob) => new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    }));
+}
+
+function preloadElvisFrames(){
+  if (!chickenElvis || ELVIS_FRAMES.length === 0) return Promise.resolve([]);
+  if (elvisFramesCache.length > 0) return Promise.resolve(elvisFramesCache);
+  if (elvisPreloadPromise) return elvisPreloadPromise;
+
+  elvisPreloadPromise = Promise.all(
+    ELVIS_FRAMES.map((src) =>
+      fetchImageAsDataURL(src)
+        .then((dataUrl) => dataUrl)
+        .catch((err) => {
+          console.warn('Не удалось загрузить кадр Элвиса:', src, err);
+          return null;
+        })
+    )
+  ).then((frames) => {
+    elvisPreloadPromise = null;
+    elvisFramesCache = frames.filter(Boolean);
+    if (elvisFramesCache.length && chickenElvisImg) {
+      chickenElvisImg.src = elvisFramesCache[0];
+    }
+    return elvisFramesCache;
+  }).catch((err) => {
+    elvisPreloadPromise = null;
+    console.error('Ошибка предзагрузки кадров Элвиса', err);
+    return [];
+  });
+
+  return elvisPreloadPromise;
+}
+
 function startElvisAnimation(){
   if (!chickenElvisImg || ELVIS_FRAMES.length === 0) return;
-  if (!startElvisAnimation.preloaded) {
-    ELVIS_FRAMES.forEach(src => {
-      const img = new Image();
-      img.src = src;
-    });
-    startElvisAnimation.preloaded = true;
-  }
   if (elvisTimer) return;
-  elvisTimer = setInterval(() => {
-    elvisFrameIndex = (elvisFrameIndex + 1) % ELVIS_FRAMES.length;
-    chickenElvisImg.src = ELVIS_FRAMES[elvisFrameIndex];
-  }, 120);
+
+  preloadElvisFrames().then((frames) => {
+    if (!frames.length || elvisTimer) return;
+    elvisTimer = setInterval(() => {
+      elvisFrameIndex = (elvisFrameIndex + 1) % frames.length;
+      chickenElvisImg.src = frames[elvisFrameIndex];
+    }, 120);
+  });
 }
 
 /* Прыжок курицы */
@@ -587,6 +630,7 @@ function openPopup(){
 function closePopup(){
   if (!popup) return;
   popupShown = false;
+  body?.classList.remove('popup-bg');
   if (popupWin) {
     popupWin.style.transform = 'scale(0.92)';
     popupWin.style.opacity = '0';
@@ -617,6 +661,10 @@ if (popup) {
 }
 
 /* ===== INIT ===== */
+if (ELVIS_FRAMES.length) {
+  preloadElvisFrames();
+}
+
 window.addEventListener('load', () => {
   const handleResize = () => {
     trackRect = null;

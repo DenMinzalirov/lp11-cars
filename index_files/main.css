@@ -1651,7 +1651,7 @@ html.vn .button span {
   height: 100%;
   left: 0;
   top: 0;
-  background: rgba(4, 15, 48, 0.8);
+  background: rgba(4, 15, 48, 0.9);
   z-index: 10;
   opacity: 0;
   pointer-events: none;
@@ -2748,6 +2748,9 @@ html.vn .button span {
   pointer-events: none;
   z-index: 1;
   overflow: hidden;
+}
+.popup-bg .coins-layer {
+  z-index: 11;
 }
 
 .coin-decor {
