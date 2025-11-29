@@ -2109,19 +2109,17 @@ html.vn .button span {
   /* width: 120px; height: auto; */
   transition: left 0.35s ease;
 }
-/* .chicken-elvis{
-  position: absolute;
-  left: 0;
-  bottom: 35px;
-  width: 140px;
+.chick {
+  width: 300px;
+  height: 300px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
   pointer-events: none;
-  image-rendering: auto;
+  z-index: 2;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: optimizeQuality;
 }
-.chicken-elvis img{
-  display: block;
-  width: 100%;
-  height: auto;
-} */
 
 /* Прыжок курицы */
 @keyframes chickenHop {
@@ -2136,7 +2134,7 @@ html.vn .button span {
   }
 }
 .chicken.hop {
-  animation: chickenHop 0.35s ease-out;
+  animation: chickenHop 0.65s ease-out;
 }
 
 @keyframes chickenCelebrate {
@@ -2185,6 +2183,10 @@ html.vn .button span {
   .chicken {
     width: 146px;
     bottom: 40px;
+  }
+  .chick {
+    width: 146px;
+    height: 146px;
   }
   .lane {
     width: 100px;

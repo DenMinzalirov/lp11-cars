@@ -177,9 +177,10 @@
 
   <!-- Курица — отдельный слой (НЕ ездит с треком) -->
   <div class="overlay">
-    <div class="chicken" id="chicken-elvis" aria-hidden="true">
-      <img alt="Elvis chicken frame" decoding="async" data-elvis-frame>
-    </div>
+    <!-- <div class="chicken" id="chicken-elvis" aria-hidden="true"> -->
+      <!-- <img alt="Elvis chicken frame" decoding="async" data-elvis-frame> -->
+    <!-- </div> -->
+    <div class="chicken chick" id="chick-loop" aria-hidden="true"></div>
   </div>
 </div>
 
@@ -238,15 +239,6 @@
             </div>
           </div>
         </div>
-        <!-- <div class="bg-blue">
-          <div class="bg-bottom">
-            <picture>
-              <source srcset="pics/fire.png" type="image/webp">
-              <img src="./pics/fire.png" alt="bottom" loading="lazy">
-            </picture>
-          </div>
-        </div> -->
-        <!-- <img src="pics/MasterCard_Logo 1.png" alt="MasterCard_Logo" class="MasterCard_Logo" loading="lazy"> -->
         <div class="footer">
           <div class="footer__wrap">
             <div class="footer__text">© 2025 Spiele. All rights reserved</div>
@@ -406,6 +398,7 @@
   
   <script src="./index_files/modernizr-webp.js" defer></script>
   <script src="./index_files/index.js" defer></script>
+  <script type="module" src="./index_files/chick-animation.js" defer></script>
 
 
 
@@ -418,7 +411,7 @@ const body        = document.body;
 
 const container   = document.getElementById('game');  
 const track       = document.getElementById('track');  
-const chicken     = document.querySelector('.chicken');
+const chicken     = document.getElementById('chick-loop');
 const lanes       = [...document.querySelectorAll('.lane')];
 const spawnEl     = document.querySelector('.spawn');
 const chickenElvis = document.getElementById('chicken-elvis');
@@ -453,7 +446,12 @@ let sparklesPlayed = false;
 let popupShown = false;
 
 function updateChickenHalf() {
-  chickenHalf = (window.innerWidth <= 600 ? 70 : 140);
+  if (chicken) {
+    const rect = chicken.getBoundingClientRect();
+    chickenHalf = rect.width / 2;
+  } else {
+    chickenHalf = (window.innerWidth <= 600 ? 73 : 90);
+  }
 }
 
 /* ===== HELPERS ===== */
@@ -533,6 +531,8 @@ function startElvisAnimation(){
 
 /* Прыжок курицы */
 function hop(isFinal=false){
+  if (goBtn) goBtn.classList.add('disabled');
+  
   chicken.classList.remove('hop');
   void chicken.offsetWidth;  
   chicken.classList.add('hop');
@@ -542,6 +542,10 @@ function hop(isFinal=false){
     playSparklesOnce();
     setTimeout(openPopup, 1200);
   }
+  
+  setTimeout(() => {
+    if (goBtn) goBtn.classList.remove('disabled');
+  }, 1000);
 }
 
 
@@ -684,6 +688,7 @@ window.addEventListener('load', () => {
 /* ===== MAIN CLICK ===== */
 goBtn.addEventListener('click', () => {
   if (step >= lanes.length) return;
+  if (goBtn.classList.contains('disabled')) return;
 
   if (step === 0 && cashBtn) cashBtn.classList.remove('disabled');
 
