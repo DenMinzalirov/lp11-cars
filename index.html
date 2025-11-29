@@ -161,7 +161,8 @@
 
     <div class="lanes">
       <!-- left — центр кружка (из-за translateX(-50%)) -->
-      <div class="lane" style="left:369px;"><img src="pics/coef1.png" alt="1.50x" loading="lazy"></div>
+      <div class="lane" style="left:369px;" data-lane-index="0"><img src="pics/coef1.png" alt="1.50x" loading="lazy"></div>
+      <div class="car-animation" style="left:369px;" data-lane-left="369"><img src="" alt="Car" loading="lazy" id="car-animation-img"></div>
       <div class="lane" style="left:602px;"><img src="pics/coef2.png" alt="1.85x" loading="lazy"></div>
       <div class="lane" style="left:851px;"><img src="pics/coef3.png" alt="1.95x" loading="lazy"></div>
       <div class="lane" style="left:1090px;"><img src="pics/coef4.png" alt="2.00x" loading="lazy"></div>
@@ -556,6 +557,12 @@ function flipToCoin(laneEl) {
 
   const img = laneEl.querySelector('img');
   laneEl.classList.add('flipped');
+
+  // Проверяем машину, если она уже внизу - остановим её
+  const carAnimation = document.querySelector('.car-animation');
+  if (carAnimation) {
+    checkCarAtBottom(carAnimation, laneEl);
+  }
 
   // шаг 1: схлопывание
   img.classList.add('flip-out');

@@ -2035,7 +2035,7 @@ html.vn .button span {
 .lane::after {
   content: "";
   position: absolute;
-  left: 50%;
+  left: 46%;
   bottom: calc(100% + 20px);
   width: 220px;
   height: 130px;
@@ -2049,6 +2049,12 @@ html.vn .button span {
 .lane.flipped::after {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+@media (max-width: 600px) {
+  .lane::after {
+    bottom: calc(100% - 21px);
+  }
 }
 .gold-egg {
   bottom: 200px;
@@ -2094,6 +2100,81 @@ html.vn .button span {
 .lane img.flip-in {
   transform: rotateY(0deg);
 } /* обратное раскрытие */
+
+/* Анимация машины сверху вниз */
+.car-animation {
+  position: absolute;
+  bottom: 47px;
+  width: 180px;
+  height: 180px;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  animation: carMoveDown 3s ease-in-out infinite;
+}
+
+.car-animation.move-to-stop {
+  animation: carMoveToStop 3s ease-in-out forwards;
+}
+
+.car-animation.stopped {
+  /* animation: none !important; */
+  animation: carMoveToStop 3s ease-in-out forwards;
+}
+
+/* Анимация машины от верха до stopPositionY (для остановки перед fencing) */
+@keyframes carMoveToStop {
+  0% {
+    transform: translateX(-50%) translateY(-100vh);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(-360px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  @keyframes carMoveToStop {
+    0% {
+      transform: translateX(-50%) translateY(-100vh);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(-50%) translateY(-200px);
+      opacity: 1;
+    }
+  }
+}
+
+.car-animation img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes carMoveDown {
+  0% {
+    transform: translateX(-50%) translateY(-100vh);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(100vh);
+    opacity: 0;
+  }
+}
 
 /* Курица — поверх, не едет с треком */
 .overlay {
@@ -2192,6 +2273,7 @@ html.vn .button span {
     width: 100px;
     height: 100px;
     bottom: 41px;
+    z-index: 5;
   }
   .spawn {
     bottom: 82px;

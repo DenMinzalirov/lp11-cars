@@ -248,4 +248,78 @@ cashBtn.addEventListener('click', () => {
     }
   })
 
+  // Случайный выбор машины для анимации при каждой итерации
+  const carImages = ['pics/cars/car 11.png', 'pics/cars/car 12.png']
+  const carAnimationImg = document.getElementById('car-animation-img')
+  const carAnimationContainer = document.querySelector('.car-animation')
+  
+  function selectRandomCar() {
+    if (carAnimationImg) {
+      const randomCar = carImages[Math.floor(Math.random() * carImages.length)]
+      carAnimationImg.src = randomCar
+    }
+  }
+  
+  // Выбираем машину при загрузке
+  if (carAnimationImg) {
+    selectRandomCar()
+  }
+  
+  // Обработка итерации анимации: проверка состояния и выбор новой машины
+  if (carAnimationContainer) {
+    carAnimationContainer.addEventListener('animationiteration', () => {
+      // Находим соответствующий lane элемент по позиции left
+      const carLeft = carAnimationContainer.style.left;
+      let correspondingLane = null;
+      
+      if (carLeft) {
+        const lanes = document.querySelectorAll('.lane');
+        lanes.forEach(lane => {
+          if (lane.style.left === carLeft) {
+            correspondingLane = lane;
+          }
+        });
+      }
+      
+      // Проверяем состояние lane при достижении низа
+      if (correspondingLane) {
+        checkCarAtBottom(carAnimationContainer, correspondingLane);
+      }
+      
+      // Если анимация не остановлена, выбираем новую машину
+      if (!carAnimationContainer.classList.contains('stopped')) {
+        selectRandomCar();
+      }
+    })
+  }
+  
+  // Функция проверки и остановки машины при достижении низа
+  function checkCarAtBottom(carAnimation, laneEl) {
+    if (!carAnimation || !laneEl) return;
+    
+    // Если уже остановлена, не проверяем
+    if (carAnimation.classList.contains('stopped')) return;
+
+    // Позиция остановки: перед fencing
+    const stopPositionY = -360;
+
+    // Проверяем, есть ли у lane класс flipped
+    if (laneEl.classList.contains('flipped')) {
+      // Переключаем анимацию на carMoveToStop (от верха до stopPositionY)
+      // Класс move-to-stop в CSS меняет анимацию с carMoveDown на carMoveToStop
+      carAnimation.classList.add('move-to-stop');
+      
+      // После завершения анимации останавливаем и добавляем маркер stopped
+      carAnimation.addEventListener('animationend', function onStopAnimationEnd() {
+        carAnimation.classList.remove('move-to-stop');
+        carAnimation.classList.add('stopped'); // Маркер, что анимация остановлена
+        carAnimation.removeEventListener('animationend', onStopAnimationEnd);
+      }, { once: true });
+    }
+    // Если не flipped - анимация продолжается автоматически (infinite)
+  }
+  
+  // Делаем функцию доступной глобально для использования в index.html
+  window.checkCarAtBottom = checkCarAtBottom;
+
 })
