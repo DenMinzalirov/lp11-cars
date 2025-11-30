@@ -2138,16 +2138,16 @@ html.vn .button span {
 }
 
 .car-animation.move-to-stop {
-  animation: carMoveToStop 3s ease-in-out forwards;
+  animation: carMoveToStop 1s ease-in-out forwards;
 }
 
 /* Разные скорости для анимации остановки (соответствуют скоростям движения) */
 .car-animation.car-speed-1.move-to-stop {
-  animation-duration: 3.5s;
+  animation-duration: 1s;
 }
 
 .car-animation.car-speed-2.move-to-stop {
-  animation-duration: 3s;
+  animation-duration: 1s;
 }
 
 .car-animation.car-speed-3.move-to-stop {
@@ -2155,12 +2155,12 @@ html.vn .button span {
 }
 
 .car-animation.car-speed-4.move-to-stop {
-  animation-duration: 4s;
+  animation-duration: 1s;
 }
 
 .car-animation.stopped {
   /* animation: none !important; */
-  animation: carMoveToStop 3s ease-in-out forwards;
+  animation: carMoveToStop 1s ease-in-out forwards;
 }
 
 /* Анимация машины от верха до stopPositionY (для остановки перед fencing) */
