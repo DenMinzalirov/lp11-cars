@@ -1826,13 +1826,13 @@ html.vn .button span {
   transform: translateX(-50%);
   width: 39rem;
   pointer-events: none;
-  -webkit-animation: popup-img-scaling 0.5s ease-in-out;
-  animation: popup-img-scaling 0.5s ease-in-out;
+  /* -webkit-animation: popup-img-scaling 0.5s ease-in-out;
+  animation: popup-img-scaling 0.5s ease-in-out; */
 }
 
 @media (max-width: 620px) {
   .popup__img {
-    top: -15rem;
+    top: -9rem;
     left: 48%;
     -webkit-transform: translateX(-50%);
     -ms-transform: translateX(-50%);
@@ -2113,8 +2113,42 @@ html.vn .button span {
   animation: carMoveDown 3s ease-in-out infinite;
 }
 
+/* Разные скорости для разных линий */
+.car-animation.car-speed-1 {
+  animation-duration: 2.5s; /* Самая быстрая */
+}
+
+.car-animation.car-speed-2 {
+  animation-duration: 3s; /* Средняя */
+}
+
+.car-animation.car-speed-3 {
+  animation-duration: 3.5s; /* Медленная */
+}
+
+.car-animation.car-speed-4 {
+  animation-duration: 4s; /* Самая медленная */
+}
+
 .car-animation.move-to-stop {
   animation: carMoveToStop 3s ease-in-out forwards;
+}
+
+/* Разные скорости для анимации остановки (соответствуют скоростям движения) */
+.car-animation.car-speed-1.move-to-stop {
+  animation-duration: 3.5s;
+}
+
+.car-animation.car-speed-2.move-to-stop {
+  animation-duration: 3s;
+}
+
+.car-animation.car-speed-3.move-to-stop {
+  animation-duration: 3.5s;
+}
+
+.car-animation.car-speed-4.move-to-stop {
+  animation-duration: 4s;
 }
 
 .car-animation.stopped {
@@ -2232,7 +2266,7 @@ html.vn .button span {
   animation: chickenCelebrate 0.35s ease-in-out infinite;
 }
 
-@-webkit-keyframes popup-img-scaling {
+/* @-webkit-keyframes popup-img-scaling {
   0% {
     -webkit-transform: translateX(-50%) scale(0.5);
     transform: translateX(-50%) scale(0.5);
@@ -2254,7 +2288,7 @@ html.vn .button span {
     -webkit-transform: translateX(-50%) scale(1);
     transform: translateX(-50%) scale(1);
   }
-}
+} */
 
 @media (max-width: 600px) {
   .game-container {

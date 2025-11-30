@@ -250,26 +250,25 @@ cashBtn.addEventListener('click', () => {
 
   // Случайный выбор машины для анимации при каждой итерации
   const carImages = ['pics/cars/car 11.png', 'pics/cars/car 12.png']
-  const carAnimationImg = document.getElementById('car-animation-img')
-  const carAnimationContainer = document.querySelector('.car-animation')
+  const carAnimationContainers = document.querySelectorAll('.car-animation')
   
-  function selectRandomCar() {
-    if (carAnimationImg) {
+  function selectRandomCar(carAnimation) {
+    const carImg = carAnimation.querySelector('img')
+    if (carImg) {
       const randomCar = carImages[Math.floor(Math.random() * carImages.length)]
-      carAnimationImg.src = randomCar
+      carImg.src = randomCar
     }
   }
   
-  // Выбираем машину при загрузке
-  if (carAnimationImg) {
-    selectRandomCar()
-  }
-  
-  // Обработка итерации анимации: проверка состояния и выбор новой машины
-  if (carAnimationContainer) {
-    carAnimationContainer.addEventListener('animationiteration', () => {
+  // Инициализация всех машин
+  carAnimationContainers.forEach(carAnimation => {
+    // Выбираем машину при загрузке
+    selectRandomCar(carAnimation)
+    
+    // Обработка итерации анимации: проверка состояния и выбор новой машины
+    carAnimation.addEventListener('animationiteration', () => {
       // Находим соответствующий lane элемент по позиции left
-      const carLeft = carAnimationContainer.style.left;
+      const carLeft = carAnimation.style.left;
       let correspondingLane = null;
       
       if (carLeft) {
@@ -283,15 +282,15 @@ cashBtn.addEventListener('click', () => {
       
       // Проверяем состояние lane при достижении низа
       if (correspondingLane) {
-        checkCarAtBottom(carAnimationContainer, correspondingLane);
+        checkCarAtBottom(carAnimation, correspondingLane);
       }
       
       // Если анимация не остановлена, выбираем новую машину
-      if (!carAnimationContainer.classList.contains('stopped')) {
-        selectRandomCar();
+      if (!carAnimation.classList.contains('stopped')) {
+        selectRandomCar(carAnimation);
       }
     })
-  }
+  })
   
   // Функция проверки и остановки машины при достижении низа
   function checkCarAtBottom(carAnimation, laneEl) {
@@ -305,6 +304,11 @@ cashBtn.addEventListener('click', () => {
 
     // Проверяем, есть ли у lane класс flipped
     if (laneEl.classList.contains('flipped')) {
+      // Для car-speed-3 (lane с coef3.png) скрываем машину
+      if (carAnimation.classList.contains('car-speed-3')) {
+        carAnimation.style.display = 'none';
+      }
+      
       // Переключаем анимацию на carMoveToStop (от верха до stopPositionY)
       // Класс move-to-stop в CSS меняет анимацию с carMoveDown на carMoveToStop
       carAnimation.classList.add('move-to-stop');

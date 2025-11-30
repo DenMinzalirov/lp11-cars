@@ -161,11 +161,16 @@
 
     <div class="lanes">
       <!-- left — центр кружка (из-за translateX(-50%)) -->
+      <div class="lane flipped" style="left:149px;" data-lane-index="0"><img src="pics/gold-coin.png" alt="1.50x" loading="lazy"></div>
+
       <div class="lane" style="left:369px;" data-lane-index="0"><img src="pics/coef1.png" alt="1.50x" loading="lazy"></div>
-      <div class="car-animation" style="left:369px;" data-lane-left="369"><img src="" alt="Car" loading="lazy" id="car-animation-img"></div>
+      <div class="car-animation car-speed-1" style="left:369px;" data-lane-left="369"><img src="" alt="Car" loading="lazy"></div>
       <div class="lane" style="left:602px;"><img src="pics/coef2.png" alt="1.85x" loading="lazy"></div>
+      <div class="car-animation car-speed-2" style="left:602px;" data-lane-left="602"><img src="" alt="Car" loading="lazy"></div>
       <div class="lane" style="left:851px;"><img src="pics/coef3.png" alt="1.95x" loading="lazy"></div>
+      <div class="car-animation car-speed-3" style="left:851px;" data-lane-left="851"><img src="" alt="Car" loading="lazy"></div>
       <div class="lane" style="left:1090px;"><img src="pics/coef4.png" alt="2.00x" loading="lazy"></div>
+      <div class="car-animation car-speed-4" style="left:1090px;" data-lane-left="1090"><img src="" alt="Car" loading="lazy"></div>
       <div class="lane gold-egg" style="left:1340px;"><img src="pics/gold-egg.png" alt="2.20x" loading="lazy"></div>
     </div>
   </div>
@@ -413,7 +418,8 @@ const body        = document.body;
 const container   = document.getElementById('game');  
 const track       = document.getElementById('track');  
 const chicken     = document.getElementById('chick-loop');
-const lanes       = [...document.querySelectorAll('.lane')];
+// Удаляем первый элемент для исключения из прыжков цыпленка
+const lanes       = [...document.querySelectorAll('.lane')].slice(1);
 const spawnEl     = document.querySelector('.spawn');
 const chickenElvis = document.getElementById('chicken-elvis');
 const chickenElvisImg = chickenElvis ? chickenElvis.querySelector('[data-elvis-frame]') : null;
@@ -558,10 +564,19 @@ function flipToCoin(laneEl) {
   const img = laneEl.querySelector('img');
   laneEl.classList.add('flipped');
 
-  // Проверяем машину, если она уже внизу - остановим её
-  const carAnimation = document.querySelector('.car-animation');
-  if (carAnimation) {
-    checkCarAtBottom(carAnimation, laneEl);
+  // Проверяем машину для этой линии, если она уже внизу - остановим её
+  const carLeft = laneEl.style.left;
+  if (carLeft) {
+    const carAnimations = document.querySelectorAll('.car-animation');
+    carAnimations.forEach(carAnimation => {
+      if (carAnimation.style.left === carLeft) {
+        // Для car-speed-3 (lane с coef3.png) скрываем машину при flipped
+        if (carAnimation.classList.contains('car-speed-3')) {
+          carAnimation.style.display = 'none';
+        }
+        checkCarAtBottom(carAnimation, laneEl);
+      }
+    });
   }
 
   // шаг 1: схлопывание
