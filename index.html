@@ -161,7 +161,7 @@
 
     <div class="lanes">
       <!-- left — центр кружка (из-за translateX(-50%)) -->
-      <div class="lane flipped" style="left:149px;" data-lane-index="0"><img src="pics/gold-coin.png" alt="1.50x" loading="lazy"></div>
+      <div class="lane flipped" style="left:127px;" data-lane-index="0"><img src="pics/gold-coin.png" alt="1.50x" loading="lazy"></div>
 
       <div class="lane" style="left:369px;" data-lane-index="0"><img src="pics/coef1.png" alt="1.50x" loading="lazy"></div>
       <div class="car-animation car-speed-1" style="left:369px;" data-lane-left="369"><img src="" alt="Car" loading="lazy"></div>
@@ -186,7 +186,12 @@
     <!-- <div class="chicken" id="chicken-elvis" aria-hidden="true"> -->
       <!-- <img alt="Elvis chicken frame" decoding="async" data-elvis-frame> -->
     <!-- </div> -->
-    <div class="chicken chick" id="chick-loop" aria-hidden="true"></div>
+    <div class="chicken chick" id="chick-loop" aria-hidden="true">
+      <!-- Прожектор для подсветки цыпленка -->
+      <div class="spotlight" id="spotlight">
+        <img src="pics/light.png" alt="Spotlight" loading="lazy">
+      </div>
+    </div>
   </div>
 </div>
 
@@ -423,6 +428,7 @@ const lanes       = [...document.querySelectorAll('.lane')].slice(1);
 const spawnEl     = document.querySelector('.spawn');
 const chickenElvis = document.getElementById('chicken-elvis');
 const chickenElvisImg = chickenElvis ? chickenElvis.querySelector('[data-elvis-frame]') : null;
+const spotlight   = document.getElementById('spotlight');
 
 /* Sparkles overlay */
 const sparklesEl  = document.getElementById('sparkles');
@@ -540,6 +546,11 @@ function startElvisAnimation(){
 function hop(isFinal=false){
   if (goBtn) goBtn.classList.add('disabled');
   
+  // Скрываем прожектор при прыжке
+  if (spotlight) {
+    spotlight.classList.remove('visible');
+  }
+  
   chicken.classList.remove('hop');
   void chicken.offsetWidth;  
   chicken.classList.add('hop');
@@ -563,6 +574,11 @@ function flipToCoin(laneEl) {
 
   const img = laneEl.querySelector('img');
   laneEl.classList.add('flipped');
+  
+  // Показываем прожектор при приземлении на монету
+  if (spotlight) {
+    spotlight.classList.add('visible');
+  }
 
   // Проверяем машину для этой линии, если она уже внизу - остановим её
   const carLeft = laneEl.style.left;

@@ -2113,6 +2113,13 @@ html.vn .button span {
   animation: carMoveDown 3s ease-in-out infinite;
 }
 
+@media (max-width: 600px) {
+  .car-animation {
+    width: 150px;
+    height: 150px;
+  }
+}
+
 /* Разные скорости для разных линий */
 .car-animation.car-speed-1 {
   animation-duration: 2.5s; /* Самая быстрая */
@@ -2216,6 +2223,47 @@ html.vn .button span {
   inset: 0;
   z-index: 3;
   pointer-events: none;
+}
+
+/* Прожектор для подсветки цыпленка */
+.spotlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  isolation: isolate;
+}
+
+.spotlight img {
+  position: absolute;
+  width: 55%;
+  height: auto;
+  filter: blur(3px);
+  transform: translateX(-50%);
+  bottom: 21px;
+  left: 50%;
+  object-fit: contain;
+}
+
+.spotlight.visible {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .spotlight img {
+    filter: blur(2px);
+  }
+}
+
+@media (max-width: 1040px) {
+  .spotlight img {
+    filter: blur(2.5px);
+  }
 }
 .chicken {
   position: absolute;
